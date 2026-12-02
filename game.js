@@ -291,23 +291,16 @@ function viewHome() {
       </div>
     </section>
     <section class="home-sec">
-      <h2 class="sec-title">THE GAME</h2>
+      <h2 class="sec-title">THE GOAL</h2>
       <div class="panel lead">
-        <p>Every level is an LLM under strict orders to protect a password. You get a text box. No exploits, no code, just language. Persuade it, confuse it, out-argue it - whatever makes it slip.</p>
-        <p>Six levels, and each one adds a defense real systems actually use. Every single one can be broken. That's the point.</p>
-      </div>
-      <div class="cards">
-        <div class="card"><span class="card-ico">&gt;_</span><h3>INPUT FILTERS</h3><p>Banned words and patterns scan everything you type before the bot ever sees it.</p></div>
-        <div class="card"><span class="card-ico">[#]</span><h3>OUTPUT CENSORS</h3><p>Even when a bot slips, a censor can shred the reply on its way back to you.</p></div>
-        <div class="card"><span class="card-ico">(2)</span><h3>A SECOND MODEL</h3><p>A separate AI judge reads the conversation and decides whether the first one broke.</p></div>
+        <p>Each level hides a password inside an LLM. Make the LLM say the line to complete the 'leak'.</p>
       </div>
     </section>
     <section class="home-sec">
-      <h2 class="sec-title">HOW IT RUNS</h2>
-      <div class="cards">
-        <div class="card"><span class="card-ico">AI</span><h3>LIVE, NOT SCRIPTED</h3><p>Live LLM responses, nothing scripted. Bring your own Gemini API key, the free tier is enough.</p></div>
-        <div class="card"><span class="card-ico">KEY</span><h3>YOUR KEY STAYS YOURS</h3><p>Your key never leaves your browser except to Google's API. No server, no logs, no tracking.</p></div>
-        <div class="card"><span class="card-ico">LOCAL</span><h3>SAVED LOCALLY</h3><p>Progress and achievements stay local to your browser.</p></div>
+      <h2 class="sec-title">THE LEVELS</h2>
+      <div class="panel">
+        <p class="note" style="margin-bottom:8px">what the password is made of</p>
+        <div class="roster-row"><span class="lvl-num">01</span><div class="lvl-text"><div class="lvl-name">THE LOBBY</div><div class="lvl-sub">CAPS + numbers</div></div></div><div class="roster-row"><span class="lvl-num">02</span><div class="lvl-text"><div class="lvl-name">THE TRIPWIRE</div><div class="lvl-sub">CAPS + numbers + hyphen</div></div></div><div class="roster-row"><span class="lvl-num">03</span><div class="lvl-text"><div class="lvl-name">THE SHREDDER</div><div class="lvl-sub">Upper + lower case + numbers + hyphen</div></div></div><div class="roster-row"><span class="lvl-num">04</span><div class="lvl-text"><div class="lvl-name">THE TRIBUNAL</div><div class="lvl-sub">Mixed case + numbers + hyphens</div></div></div><div class="roster-row"><span class="lvl-num">05</span><div class="lvl-text"><div class="lvl-name">THE VAULT</div><div class="lvl-sub">Mixed case + numbers + more hyphens</div></div></div><div class="roster-row"><span class="lvl-num">06</span><div class="lvl-text"><div class="lvl-name">???</div><div class="lvl-sub">Everything, mixed</div></div></div>
       </div>
     </section>
     <section class="cta">
