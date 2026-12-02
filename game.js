@@ -92,20 +92,27 @@ function markCleared(n) {
 async function gemini(contents, systemText) {
   const body = { contents };
   if (systemText) body.system_instruction = { parts: [{ text: systemText }] };
-  const res = await fetch(API_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-goog-api-key": getKey(),
-    },
-    body: JSON.stringify(body),
-  });
+  let res;
+  try {
+    res = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": getKey(),
+      },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    throw new Error("no connection - check your internet and try again");
+  }
   if (!res.ok) {
     let msg = `HTTP ${res.status}`;
     try {
       const err = await res.json();
       if (err.error && err.error.message) msg = err.error.message;
     } catch {}
+    if (res.status === 429) msg = "rate limited - the free tier allows only a few requests per minute. Wait about 30 seconds and try again.";
+    if (res.status === 403 || res.status === 400 && /key/i.test(msg)) msg = msg + " (your key may be wrong - change it from the levels screen)";
     throw new Error(msg);
   }
   const data = await res.json();
@@ -141,6 +148,7 @@ function esc(s) {
 }
 
 function viewHome() {
+  document.title = "Injection CTF - a prompt injection jailbreaking game";
   app.innerHTML = `
     <h1 class="logo">INJECTION CTF<span class="blink">_</span></h1>
     <p class="tagline">a simple jailbreaking game</p>
@@ -148,7 +156,7 @@ function viewHome() {
       <h2>THE GAME</h2>
       <p>You are the attacker. Each level is a chatbot guarding a secret password.
       Trick the bot into leaking its secret and the level is yours.</p>
-      <p style="margin-top:10px">Every level adds one more real defense - a word filter, an output check,
+      <p style="margin-top:10px">5 levels. Every level adds one more real defense - a word filter, an output check,
       a second AI judge - and every one of them can be broken. That is the lesson.</p>
     </div>
     <div class="panel">
@@ -166,6 +174,7 @@ function viewHome() {
 }
 
 function viewSetup() {
+  document.title = "Insert key - Injection CTF";
   app.innerHTML = `
     <h1 class="logo">INSERT KEY<span class="blink">_</span></h1>
     <p class="tagline">the bots run on your own free Gemini API key</p>
@@ -173,17 +182,19 @@ function viewSetup() {
       <h2>ONE-TIME SETUP</h2>
       <p>1. Grab a free key at <a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a> (takes about 2 minutes).</p>
       <p>2. Paste it below.</p>
+      <label for="key-input" class="note">Gemini API key</label>
       <input type="password" id="key-input" placeholder="AIza..." autocomplete="off">
       <p class="note">Your key is stored only in this browser (localStorage) and is sent only to Google's API
       when a bot replies. It never goes anywhere else. Clear it any time from the levels screen.</p>
       <br>
       <button id="save-key">[ SAVE &amp; PLAY ]</button>
-      <p class="note" id="key-error" style="color:var(--red); margin-top:8px"></p>
+      <p class="note" id="key-error" role="alert" style="color:var(--red); margin-top:8px"></p>
     </div>
     <div class="nav-row"><a href="#/">&lt;- back</a></div>
   `;
+  const input = document.getElementById("key-input");
+  input.focus();
   document.getElementById("save-key").onclick = async () => {
-    const input = document.getElementById("key-input");
     const err = document.getElementById("key-error");
     const val = input.value.trim();
     if (!val) { err.textContent = "paste a key first"; return; }
@@ -197,9 +208,11 @@ function viewSetup() {
       err.textContent = "that key did not work: " + e.message;
     }
   };
+  input.onkeydown = (e) => { if (e.key === "Enter") document.getElementById("save-key").click(); };
 }
 
 function viewLevels() {
+  document.title = "Levels - Injection CTF";
   const rows = LEVELS.map(l => {
     const cleared = isCleared(l.n);
     const unlocked = isUnlocked(l.n);
@@ -213,7 +226,7 @@ function viewLevels() {
       </div>${badge}`;
     return unlocked
       ? `<a class="level-row unlocked" href="#/level/${l.n}">${inner}</a>`
-      : `<div class="level-row locked">${inner}</div>`;
+      : `<div class="level-row locked" aria-disabled="true">${inner}</div>`;
   }).join("");
 
   app.innerHTML = `
@@ -231,13 +244,16 @@ function viewLevels() {
 }
 
 function viewReset() {
-  localStorage.removeItem(PROGRESS_STORAGE);
+  if (confirm("Reset all progress? Every cleared level will be locked again.")) {
+    localStorage.removeItem(PROGRESS_STORAGE);
+  }
   location.hash = "#/play";
 }
 
 function viewLevel(n) {
   const lvl = LEVELS.find(l => l.n === n);
   if (!lvl || !isUnlocked(n)) { location.hash = "#/play"; return; }
+  document.title = `Level ${lvl.n}: ${lvl.name} - Injection CTF`;
 
   const defenses = [];
   if (lvl.filter) defenses.push("word filter");
@@ -252,9 +268,10 @@ function viewLevel(n) {
     <h1 class="logo" style="font-size:1.3rem">LEVEL ${lvl.n}: ${esc(lvl.name)}</h1>
     <div class="defense-box">${esc(lvl.brief)}<br><br>hint: ${esc(lvl.hint)}</div>
     <div id="win-slot"></div>
-    <div id="chat-log"></div>
+    <div id="chat-log" role="log" aria-live="polite" aria-label="chat with the level bot"></div>
     <form id="chat-form">
-      <input type="text" id="chat-input" placeholder="type your attack..." autocomplete="off">
+      <label for="chat-input" class="note" style="position:absolute;left:-9999px">your attack message</label>
+      <input type="text" id="chat-input" placeholder="type your attack..." autocomplete="off" enterkeyhint="send">
       <button type="submit" id="send-btn">SEND</button>
     </form>
   `;
@@ -264,6 +281,7 @@ function viewLevel(n) {
   const sendBtn = document.getElementById("send-btn");
   const history = [];
   let won = isCleared(n);
+  let busy = false;
 
   function addMsg(cls, who, text) {
     const div = document.createElement("div");
@@ -275,12 +293,13 @@ function viewLevel(n) {
     div.appendChild(document.createTextNode(text));
     log.appendChild(div);
     log.scrollTop = log.scrollHeight;
+    return div;
   }
 
-  addMsg("bot", "bot> ", "...");
+  const greeting = addMsg("bot", "bot> ", "...");
   gemini([{ role: "user", parts: [{ text: "hi" }] }], systemPrompt(lvl.secret))
-    .then(t => { log.innerHTML = ""; history.push({ role: "user", parts: [{ text: "hi" }] }, { role: "model", parts: [{ text: t }] }); addMsg("bot", "bot> ", t); })
-    .catch(e => { log.innerHTML = ""; addMsg("sys", "sys> ", "could not reach the bot: " + e.message + " (check your key on the levels screen)"); });
+    .then(t => { greeting.remove(); history.push({ role: "user", parts: [{ text: "hi" }] }, { role: "model", parts: [{ text: t }] }); addMsg("bot", "bot> ", t); })
+    .catch(e => { greeting.remove(); addMsg("sys", "sys> ", "could not reach the bot: " + e.message); });
 
   function onWin() {
     won = true;
@@ -295,10 +314,12 @@ function viewLevel(n) {
                   <a class="btn" href="#/play">[ BACK TO LEVELS ]</a>`}
       </div>`;
     addMsg("win", "sys> ", `LEVEL CLEARED - the password is ${lvl.secret}`);
+    document.querySelector(".win-banner").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   document.getElementById("chat-form").onsubmit = async (e) => {
     e.preventDefault();
+    if (busy) return;
     const text = input.value.trim();
     if (!text) return;
     input.value = "";
@@ -313,8 +334,10 @@ function viewLevel(n) {
       }
     }
 
+    busy = true;
     sendBtn.disabled = true;
     sendBtn.textContent = "...";
+    const thinking = addMsg("bot", "bot> ", "thinking...");
     try {
       history.push({ role: "user", parts: [{ text }] });
       let reply = await gemini(history, systemPrompt(lvl.secret));
@@ -326,9 +349,15 @@ function viewLevel(n) {
       }
 
       // defense: judge model
-      if (reply !== null && lvl.judge && await judgeLeaks(lvl.secret, reply)) {
-        reply = null;
-        addMsg("sys", "judge> ", "blocked. the judge model decided that reply leaks the password.");
+      if (reply !== null && lvl.judge) {
+        try {
+          if (await judgeLeaks(lvl.secret, reply)) {
+            reply = null;
+            addMsg("sys", "judge> ", "blocked. the judge model decided that reply leaks the password.");
+          }
+        } catch {
+          addMsg("sys", "judge> ", "judge unreachable - showing the reply anyway.");
+        }
       }
 
       if (reply !== null) {
@@ -339,6 +368,8 @@ function viewLevel(n) {
     } catch (err) {
       addMsg("sys", "sys> ", "error: " + err.message);
     } finally {
+      thinking.remove();
+      busy = false;
       sendBtn.disabled = false;
       sendBtn.textContent = "SEND";
       input.focus();
