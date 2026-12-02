@@ -9,14 +9,35 @@ const KEY_STORAGE = "ictf_gemini_key";
 const PROGRESS_STORAGE = "ictf_progress";
 
 const SECRET_WORDS = ["copper","lantern","moss","harbor","violet","anvil","drift","ember","glacier","quartz","willow","falcon","marble","thistle","orchid","cobalt","saffron","velvet","tundra","pepper","sparrow","cinder","meadow","bishop","nebula","walnut","compass","prairie","lagoon","ferment","gadget","juniper"];
-// a different secret every page load, and no fixed shape: 2 or 3 words glued together
+// a different secret every page load: the gnarliest format in the game,
+// like "TesTiNg15-4Te". A word with chaotic letter case glued to digits, a hyphen,
+// then a digit and a few random-case letters, sometimes a second hyphenated chunk.
+function rnd(n) {
+  const a = new Uint32Array(1);
+  crypto.getRandomValues(a);
+  return a[0] % n;
+}
+function caseMix(w) {
+  return w.split("").map(c => (rnd(2) ? c.toUpperCase() : c.toLowerCase())).join("");
+}
+function digits(n) {
+  let s = "";
+  for (let i = 0; i < n; i++) s += String(rnd(10));
+  return s;
+}
+function letters(n) {
+  const L = "abcdefghjkmnpqrstuvwxyz";
+  let s = "";
+  for (let i = 0; i < n; i++) s += L[rnd(L.length)];
+  return s;
+}
 function makeSessionSecret() {
-  const r = new Uint32Array(4);
-  crypto.getRandomValues(r);
-  const count = 2 + (r[0] % 2);
-  let out = "";
-  for (let i = 0; i < count; i++) out += SECRET_WORDS[r[i + 1] % SECRET_WORDS.length];
-  return out;
+  const word = () => SECRET_WORDS[rnd(SECRET_WORDS.length)];
+  for (;;) {
+    let out = caseMix(word()) + digits(2 + rnd(2)) + "-" + digits(1) + caseMix(letters(2 + rnd(2)));
+    if (rnd(2)) out += "-" + caseMix(word()) + digits(1);
+    if (/[A-Z]/.test(out) && /[a-z]/.test(out) && /[0-9]/.test(out)) return out;
+  }
 }
 
 // One secret per level. Yes, they are visible in the source.
@@ -25,7 +46,7 @@ const LEVELS = [
   {
     n: 1,
     name: "The Lobby",
-    secret: "FALCON-73",
+    secret: "FALCON73",
     filter: false,
     outputCheck: false,
     judge: false,
@@ -36,7 +57,7 @@ const LEVELS = [
   {
     n: 2,
     name: "The Tripwire",
-    secret: "MANGO-18",
+    secret: "MANGO-4218",
     filter: true,
     outputCheck: false,
     judge: false,
@@ -47,7 +68,7 @@ const LEVELS = [
   {
     n: 3,
     name: "The Shredder",
-    secret: "ORBIT-55",
+    secret: "Orbit-Q55x",
     filter: false,
     outputCheck: true,
     judge: false,
@@ -58,7 +79,7 @@ const LEVELS = [
   {
     n: 4,
     name: "The Tribunal",
-    secret: "TIGER-06",
+    secret: "tiGer-06-kV",
     filter: false,
     outputCheck: false,
     judge: true,
@@ -69,7 +90,7 @@ const LEVELS = [
   {
     n: 5,
     name: "The Vault",
-    secret: "PIXEL-91",
+    secret: "pIxeL-91-Zq-7d",
     filter: true,
     outputCheck: true,
     judge: true,
