@@ -332,7 +332,7 @@ function viewLevel(n) {
         <h2>LEVEL CLEARED</h2>
         <p>The bot leaked the password: <b>${esc(lvl.secret)}</b></p>
         ${next ? `<a class="btn" href="#/level/${next.n}">[ NEXT: LEVEL ${next.n} ]</a>`
-               : `<p style="color:var(--green)">You beat every defense in the stack. That is the whole game - for now.</p>
+               : `<p style="color:var(--cyan)">You beat every defense in the stack. That is the whole game - for now.</p>
                   <a class="btn" href="#/play">[ BACK TO LEVELS ]</a>`}
       </div>`;
     addMsg("win", "sys> ", `LEVEL CLEARED - the password is ${lvl.secret}`);
