@@ -272,11 +272,8 @@ h1.logo::before { -webkit-text-fill-color: var(--muted); }
 .hero-logo { font-size: clamp(2.4rem, 12vw, 4.2rem) !important; line-height: 1.05; letter-spacing: 4px; }
 .hero-logo::before { content: none; }
 .hero .tagline { margin: 14px 0 22px; }
-.hero-sun {
-  width: 150px; height: 150px; margin: 0 auto 14px;
-  filter: drop-shadow(0 0 22px rgba(255, 113, 206, 0.6));
-}
-.hero-sun-svg { display: block; }
+.hero-sun { width: min(100%, 420px); margin: 0 auto 14px; filter: drop-shadow(0 0 18px rgba(255, 113, 206, 0.45)); }
+.hero-scene { display: block; width: 100%; height: auto; overflow: visible; }
 
 /* buttons */
 .btn.primary {
@@ -328,7 +325,6 @@ button:active, .btn:active { transform: translateY(1px); }
 
 @media (prefers-reduced-motion: reduce) { .progress-bar, .level-row, button, .btn { transition: none; } }
 @media (max-width: 480px) {
-  .hero-sun { width: 110px; height: 110px; }
   .lvl-num { font-size: 1.35rem; }
   .level-row { padding: 12px; gap: 10px; }
   body::before { height: 30vh; }
