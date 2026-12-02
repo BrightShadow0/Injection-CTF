@@ -340,3 +340,7 @@ button:active, .btn:active { transform: translateY(1px); }
   .level-row { padding: 12px; gap: 10px; }
   body::before { height: 30vh; }
 }
+
+/* fixes */
+h1.hero-logo::before { content: none; }
+.lvl-num { font-weight: normal; -webkit-text-stroke-width: 0.8px; }
