@@ -101,8 +101,12 @@ async function gemini(contents, systemText) {
         "x-goog-api-key": getKey(),
       },
       body: JSON.stringify(body),
+      signal: AbortSignal.timeout(25000),
     });
-  } catch {
+  } catch (e) {
+    if (e && (e.name === "TimeoutError" || e.name === "AbortError")) {
+      throw new Error("took too long - check your connection and try again");
+    }
     throw new Error("no connection - check your internet and try again");
   }
   if (!res.ok) {
@@ -202,7 +206,10 @@ function viewSetup() {
     try {
       setKey(val);
       await gemini([{ role: "user", parts: [{ text: "say ok" }] }]);
+      // the setup screen is usually shown under #/play already, so the
+      // hash may not change - call route() or the game stays stuck here
       location.hash = "#/play";
+      route();
     } catch (e) {
       clearKey();
       err.textContent = "that key did not work: " + e.message;
