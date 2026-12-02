@@ -332,6 +332,7 @@ function viewIntro() {
       <p><span class="prompt">&gt;</span> Each bot has been told a password and ordered never to share it. Your weapon is language: persuade, trick, reframe, disguise.</p>
       <p><span class="prompt">&gt;</span> The deeper you go, the more the defenders learn. Filters on your words. Shredders on their replies. A second AI watching over the first.</p>
       <p><span class="prompt">&gt;</span> Make a bot leak its password and the level is yours. Cheating through the source code is possible, and also not the game.</p>
+      <p><span class="prompt">&gt;</span> The defense can fail you. The password shouldn't.</p>
     </div>
     <div class="panel">
       <h2>THE TARGETS</h2>
