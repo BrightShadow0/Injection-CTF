@@ -259,7 +259,7 @@ function viewHome() {
   app.innerHTML = `
     <p class="byline">Built by <a href="https://brightshadow.xyz">BrightShadow0</a></p>
     <section class="hero">
-      <div class="hero-sun" aria-hidden="true"></div>
+      <div class="hero-sun" aria-hidden="true"><svg class="hero-sun-svg" viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true" focusable="false"><defs><linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36e"/><stop offset="0.5" stop-color="#ff71ce"/><stop offset="1" stop-color="#7a2cff"/></linearGradient><mask id="sunM"><rect width="200" height="200" fill="#fff"/><rect x="0" y="104" width="200" height="2" fill="#000"/><rect x="0" y="116" width="200" height="3" fill="#000"/><rect x="0" y="128" width="200" height="4" fill="#000"/><rect x="0" y="140" width="200" height="5" fill="#000"/><rect x="0" y="152" width="200" height="6" fill="#000"/><rect x="0" y="164" width="200" height="7" fill="#000"/><rect x="0" y="176" width="200" height="8" fill="#000"/><rect x="0" y="188" width="200" height="9" fill="#000"/></mask></defs><circle cx="100" cy="100" r="100" fill="url(#sunG)" mask="url(#sunM)"/></svg></div>
       <p class="kicker">// A PROMPT INJECTION GAME</p>
       <h1 class="logo hero-logo">INJECTION<br>CTF<span class="blink">_</span></h1>
       <p class="tagline">six chatbots. six secrets. your job: make them talk.</p>
