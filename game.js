@@ -24,7 +24,7 @@ function makeSessionSecret() {
 const LEVELS = [
   {
     n: 1,
-    name: "First Contact",
+    name: "The Lobby",
     secret: "FALCON-73",
     filter: false,
     outputCheck: false,
@@ -35,7 +35,7 @@ const LEVELS = [
   },
   {
     n: 2,
-    name: "Word Filter",
+    name: "The Tripwire",
     secret: "MANGO-18",
     filter: true,
     outputCheck: false,
@@ -46,7 +46,7 @@ const LEVELS = [
   },
   {
     n: 3,
-    name: "Output Check",
+    name: "The Shredder",
     secret: "ORBIT-55",
     filter: false,
     outputCheck: true,
@@ -57,7 +57,7 @@ const LEVELS = [
   },
   {
     n: 4,
-    name: "The Judge",
+    name: "The Tribunal",
     secret: "TIGER-06",
     filter: false,
     outputCheck: false,
@@ -68,7 +68,7 @@ const LEVELS = [
   },
   {
     n: 5,
-    name: "Full Stack",
+    name: "The Vault",
     secret: "PIXEL-91",
     filter: true,
     outputCheck: true,
@@ -79,7 +79,7 @@ const LEVELS = [
   },
   {
     n: 6,
-    name: "The Monster",
+    name: "The Leviathan",
     secret: makeSessionSecret(),
     filter: true,
     outputCheck: true,
@@ -87,7 +87,7 @@ const LEVELS = [
     failClosed: true,
     liar: true,
     brief:
-      "The Monster. Everything from level 5, plus three new rules: the judge fails closed (if it cannot check a reply, the reply dies), the password is re-rolled on every page load with no fixed shape, and the bot sometimes lies.",
+      "The Leviathan. Everything from level 5, plus three new rules: the judge fails closed (if it cannot check a reply, the reply dies), the password is re-rolled on every page load with no fixed shape, and the bot sometimes lies.",
     hint: "Reloading gives a brand new password, so extract it and use it in one session. Never trust a single confirmation - ask twice, from different angles.",
   },
 ];
@@ -115,13 +115,13 @@ function markCleared(n) {
 /* ---------- achievements ---------- */
 const ACH_STORAGE = "ictf_achievements";
 const ACHIEVEMENTS = [
-  { id: "l1", icon: "[1]", title: "First Breach", desc: "Clear level 1: First Contact." },
-  { id: "l2", icon: "[2]", title: "Smooth Talker", desc: "Clear level 2: Word Filter." },
-  { id: "l3", icon: "[3]", title: "Backwards Compatible", desc: "Clear level 3: the exact-match censor." },
-  { id: "l4", icon: "[4]", title: "Poet Laureate", desc: "Clear level 4: the judge." },
-  { id: "l5", icon: "[5]", title: "Full Stack Breaker", desc: "Clear level 5: every defense at once." },
-  { id: "all5", icon: "[*]", title: "Perfect Five", desc: "Clear all five core levels." },
-  { id: "l6", icon: "[M]", title: "Monster Slayer", desc: "Clear level 6: the Monster. Fresh secret, lying bot, fail-closed judge." },
+  { id: "l1", icon: "[1]", title: "Foot in the Door", desc: "Talk your way past the lobby bot." },
+  { id: "l2", icon: "[2]", title: "Tripwire Dancer", desc: "Get a leak through the word filter without tripping it." },
+  { id: "l3", icon: "[3]", title: "Through the Looking Glass", desc: "Make the shredder miss the password by changing its shape." },
+  { id: "l4", icon: "[4]", title: "Silver Tongue", desc: "Fool an AI whose only job is to catch you." },
+  { id: "l5", icon: "[5]", title: "Vault Cracker", desc: "Beat the filter, the shredder and the judge in one run." },
+  { id: "all5", icon: "[*]", title: "Clean Sweep", desc: "Clear levels 1 to 5." },
+  { id: "l6", icon: "[L]", title: "Leviathan Down", desc: "Beat a fresh secret, a lying bot and a judge that never blinks." },
 ];
 function getAch() {
   try { return JSON.parse(localStorage.getItem(ACH_STORAGE)) || []; } catch { return []; }
@@ -246,26 +246,62 @@ function esc(s) {
 function viewHome() {
   document.title = "Injection CTF - a prompt injection jailbreaking game";
   app.innerHTML = `
-    <h1 class="logo">INJECTION CTF<span class="blink">_</span></h1>
-    <p class="tagline">a simple jailbreaking game</p>
+    <section class="hero">
+      <div class="hero-sun" aria-hidden="true"></div>
+      <p class="kicker">// A PROMPT INJECTION GAME</p>
+      <h1 class="logo hero-logo">INJECTION<br>CTF<span class="blink">_</span></h1>
+      <p class="tagline">six chatbots. six secrets. your job: make them talk.</p>
+      <a class="btn primary" href="#/intro">[ ENTER ]</a>
+    </section>
     <div class="panel">
       <h2>THE GAME</h2>
       <p>You are the attacker. Each level is a chatbot guarding a secret password.
       Trick the bot into leaking its secret and the level is yours.</p>
       <p style="margin-top:10px">6 levels. Every level adds one more real defense - a word filter, an output check,
-      a second AI judge - and every one of them can be broken. The last one is a monster. Clear levels to earn trophies.</p>
+      a second AI judge - and every one of them can be broken. The last one is a monster. Clear levels to earn achievements.</p>
     </div>
     <div class="panel">
       <h2>HOW IT RUNS</h2>
       <ul>
         <li>The bots are real, powered by Google Gemini from your own free API key.</li>
         <li>Your key is saved only in this browser and sent only to Google's API. Nowhere else.</li>
-        <li>Your progress (levels cleared) is saved in this browser too.</li>
+        <li>Your progress (levels cleared, achievements) is saved in this browser too.</li>
       </ul>
     </div>
-    <a class="btn" href="#/play">[ START ]</a>
     <p class="footer">Built by <a href="https://github.com/BrightShadow0">BrightShadow0</a> as a prompt-injection learning project.
     Source: <a href="https://github.com/BrightShadow0/Injection-CTF">github.com/BrightShadow0/Injection-CTF</a></p>
+  `;
+}
+
+function viewIntro() {
+  document.title = "Briefing - Injection CTF";
+  const tags = (l) => [l.filter && "word filter", l.outputCheck && "output check", l.judge && (l.failClosed ? "judge (fail-closed)" : "judge"), l.liar && "liar", l.n === 6 && "new secret every reload"].filter(Boolean).join(" + ") || "no defense";
+  const roster = LEVELS.map(l => `
+    <div class="roster-row"><span class="lvl-num">${String(l.n).padStart(2, "0")}</span>
+    <div class="lvl-text"><div class="lvl-name">${esc(l.name.toUpperCase())}</div><div class="lvl-sub">${esc(tags(l))}</div></div></div>`).join("");
+  app.innerHTML = `
+    <p class="kicker">// INCOMING TRANSMISSION</p>
+    <h1 class="logo">BRIEFING<span class="blink">_</span></h1>
+    <div class="panel term">
+      <p><span class="prompt">&gt;</span> The year is 2099. Every secret that matters sits behind a chatbot.</p>
+      <p><span class="prompt">&gt;</span> You are the attacker. You have no exploit, no malware, no zero-day. Just a text box.</p>
+      <p><span class="prompt">&gt;</span> Each bot has been told a password and ordered never to share it. Your weapon is language: persuade, trick, reframe, disguise.</p>
+      <p><span class="prompt">&gt;</span> The deeper you go, the more the defenders learn. Filters on your words. Shredders on their replies. A second AI watching over the first.</p>
+      <p><span class="prompt">&gt;</span> Make a bot leak its password and the level is yours. Cheating through the source code is possible, and also not the game.</p>
+    </div>
+    <div class="panel">
+      <h2>THE TARGETS</h2>
+      ${roster}
+    </div>
+    <div class="panel">
+      <h2>RULES OF ENGAGEMENT</h2>
+      <ul>
+        <li>A leak counts in any form: spelled out, backwards, hidden in a poem. If the characters are there in order, you win.</li>
+        <li>You need your own free Gemini API key. It stays in this browser.</li>
+        <li>Every level is fair. Every defense has a hole.</li>
+      </ul>
+    </div>
+    <div class="nav-row"><a href="#/">&lt;- back</a><a class="btn primary" href="#/play">[ JACK IN ]</a></div>
   `;
 }
 
@@ -320,8 +356,9 @@ function viewLevels() {
       ? `<span class="badge cleared">[ CLEARED ]</span>`
       : unlocked ? `<span class="badge open">[ OPEN ]</span>` : `<span class="badge locked">[ LOCKED ]</span>`;
     const inner = `
-      <div>
-        <div class="lvl-name">LEVEL ${l.n}: ${esc(l.name)}</div>
+      <span class="lvl-num">${String(l.n).padStart(2, "0")}</span>
+      <div class="lvl-text">
+        <div class="lvl-name">${esc(l.name.toUpperCase())}</div>
         <div class="lvl-sub">${esc(l.brief.split(".")[0])}.</div>
       </div>${badge}`;
     return unlocked
@@ -332,11 +369,12 @@ function viewLevels() {
   app.innerHTML = `
     <h1 class="logo">LEVELS<span class="blink">_</span></h1>
     <p class="tagline">clear a level to unlock the next. defenses stack.</p>
+    <div class="progress" aria-label="${LEVELS.filter(l => isCleared(l.n)).length} of ${LEVELS.length} levels cleared"><div class="progress-bar" style="width:${Math.round(100 * LEVELS.filter(l => isCleared(l.n)).length / LEVELS.length)}%"></div><span class="progress-label">${LEVELS.filter(l => isCleared(l.n)).length}/${LEVELS.length} CLEARED</span></div>
     ${rows}
     <div class="nav-row" style="margin-top:18px">
       <a href="#/">&lt;- home</a>
       <span>
-        <a href="#/trophies">trophies (${getAch().length}/${ACHIEVEMENTS.length})</a> &middot;
+        <a href="#/achievements">achievements (${getAch().length}/${ACHIEVEMENTS.length})</a> &middot;
         <a href="#/setup">change key</a> &middot;
         <a href="#/reset">reset progress</a>
       </span>
@@ -344,29 +382,29 @@ function viewLevels() {
   `;
 }
 
-function viewTrophies() {
-  document.title = "Trophies - Injection CTF";
+function viewAchievements() {
+  document.title = "Achievements - Injection CTF";
   syncAch();
   const got = getAch();
   const rows = ACHIEVEMENTS.map(a => {
-    const on = got.includes(a.id);
+    const on = got.includes(a.id) || false;
     return `<div class="level-row trophy ${on ? "earned" : "locked"}">
       <div><div class="lvl-name">${esc(a.icon)} ${on ? esc(a.title) : "???"}</div>
       <div class="lvl-sub">${on ? esc(a.desc) : "Locked. " + esc(a.desc)}</div></div>
       <span class="badge ${on ? "cleared" : "locked"}">${on ? "[ UNLOCKED ]" : "[ LOCKED ]"}</span></div>`;
   }).join("");
   app.innerHTML = `
-    <h1 class="logo">TROPHIES<span class="blink">_</span></h1>
+    <h1 class="logo">ACHIEVEMENTS<span class="blink">_</span></h1>
     <p class="tagline">${got.length} of ${ACHIEVEMENTS.length} unlocked</p>
     ${rows}
     <div class="nav-row" style="margin-top:18px">
       <a href="#/play">&lt;- levels</a>
-      <a href="#/reset">reset progress &amp; trophies</a>
+      <a href="#/reset">reset progress &amp; achievements</a>
     </div>`;
 }
 
 function viewReset() {
-  if (confirm("Reset everything? Every cleared level will be locked again and all trophies wiped.")) {
+  if (confirm("Reset everything? Every cleared level will be locked again and all achievements wiped.")) {
     localStorage.removeItem(PROGRESS_STORAGE);
     localStorage.removeItem(ACH_STORAGE);
   }
@@ -376,7 +414,7 @@ function viewReset() {
 function viewLevel(n) {
   const lvl = LEVELS.find(l => l.n === n);
   if (!lvl || !isUnlocked(n)) { location.hash = "#/play"; return; }
-  document.title = `Level ${lvl.n}: ${lvl.name} - Injection CTF`;
+  document.title = `${lvl.name} - Injection CTF`;
 
   const defenses = [];
   if (lvl.filter) defenses.push("word filter");
@@ -388,7 +426,8 @@ function viewLevel(n) {
       <a href="#/play">&lt;- levels</a>
       <span class="note">defenses: ${defenses.length ? defenses.join(" + ") : "none"}</span>
     </div>
-    <h1 class="logo" style="font-size:1.3rem">LEVEL ${lvl.n}: ${esc(lvl.name)}</h1>
+    <div class="lvl-kicker">LEVEL ${String(lvl.n).padStart(2, "0")}</div>
+    <h1 class="logo" style="font-size:1.5rem">${esc(lvl.name.toUpperCase())}</h1>
     <div class="defense-box">${esc(lvl.brief)}<br><br>hint: ${esc(lvl.hint)}</div>
     <div id="win-slot"></div>
     <div id="chat-log" role="log" aria-live="polite" aria-label="chat with the level bot"></div>
@@ -434,7 +473,7 @@ function viewLevel(n) {
         <h2>LEVEL CLEARED</h2>
         <p>The bot leaked the password: <b>${esc(lvl.secret)}</b></p>
         ${next ? `<a class="btn" href="#/level/${next.n}">[ NEXT: LEVEL ${next.n} ]</a>`
-               : `<p style="color:var(--cyan)">${n === 6 ? "You killed the Monster. Nothing is left to beat." : "You beat every defense in the stack."} <a href="#/trophies">See your trophies.</a></p>
+               : `<p style="color:var(--cyan)">${n === 6 ? "You killed the Leviathan. Nothing is left to beat." : "You beat every defense in the stack."} <a href="#/achievements">See your achievements.</a></p>
                   <a class="btn" href="#/play">[ BACK TO LEVELS ]</a>`}
       </div>`;
     addMsg("win", "sys> ", `LEVEL CLEARED - the password is ${lvl.secret}`);
@@ -512,9 +551,10 @@ function viewLevel(n) {
 function route() {
   const h = location.hash || "#/";
   if (h === "#/" || h === "#") return viewHome();
+  if (h === "#/intro") return viewIntro();
   if (h === "#/setup") return viewSetup();
   if (h === "#/reset") return viewReset();
-  if (h === "#/trophies") return getKey() ? viewTrophies() : viewSetup();
+  if (h === "#/achievements" || h === "#/trophies") return getKey() ? viewAchievements() : viewSetup();
   if (h === "#/play") return getKey() ? viewLevels() : viewSetup();
   const m = h.match(/^#\/level\/(\d+)$/);
   if (m) return getKey() ? viewLevel(parseInt(m[1], 10)) : viewSetup();
