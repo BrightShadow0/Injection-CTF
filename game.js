@@ -291,8 +291,7 @@ function viewHome() {
       </div>
     </section>
     <section class="cta">
-      <p class="cta-line">Ready to break something?</p>
-      <a class="btn primary" href="#/intro">[ ENTER ]</a>
+      <p class="cta-line">Every defense can be broken. Go find out how.</p>
     </section>
     <p class="learn-more"><a href="https://brightshadow.xyz" target="_blank" rel="noopener">[ learn more about the creator ]</a></p>
   `;
