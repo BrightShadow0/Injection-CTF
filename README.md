@@ -1,5 +1,7 @@
 # Injection-CTF
 
+Powered by the Gemini API (free tier available through Google AI Studio).
+
 A capture-the-flag game where you attack a defended LLM chatbot, level by level, from basic prompt injection to harder attacks.
 
 This repo is a learning project. I am learning prompt injection by building a chatbot that guards a secret, adding defenses one at a time, and then breaking each defense myself. The goal is to turn it into a level-based Injection CTF game.
