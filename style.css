@@ -211,3 +211,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   #app { padding: 16px 12px 48px; }
   #chat-log { max-height: 48vh; }
 }
+
+/* ---------- achievements ---------- */
+#toast-host { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 50; width: min(92vw, 380px); display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.toast { background: var(--panel); border: 1px solid var(--magenta); box-shadow: 0 0 18px rgba(255, 113, 206, 0.45); padding: 10px 14px; animation: toast-in 0.3s ease-out; transition: opacity 0.4s, transform 0.4s; }
+.toast.out { opacity: 0; transform: translateY(-10px); }
+.toast-top { color: var(--magenta); font-size: 0.7rem; letter-spacing: 2px; }
+.toast-title { color: var(--cyan); font-size: 1.05rem; margin: 2px 0; text-shadow: 0 0 10px rgba(0, 229, 255, 0.6); }
+.toast-desc { color: var(--text); font-size: 0.8rem; }
+.level-row.trophy.locked { opacity: 0.55; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; transition: none; } }
