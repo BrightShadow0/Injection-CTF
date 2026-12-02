@@ -384,3 +384,6 @@ button.danger:hover { background: var(--red); color: #1a0508; box-shadow: 0 0 16
 .cta { text-align: center; margin: 44px 0 0; }
 .cta-line { font-size: 1.15rem; margin-bottom: 14px; background: linear-gradient(90deg, var(--cyan), var(--magenta)); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
 .cta .btn { display: block; width: max-content; margin: 0 auto; }
+
+.hero-logo .t-small { font-size: clamp(1.05rem, 4.6vw, 1.7rem); letter-spacing: 6px; }
+.hero-logo .t-big { font-size: clamp(1.6rem, 7.4vw, 3.4rem); letter-spacing: 2px; white-space: nowrap; }
