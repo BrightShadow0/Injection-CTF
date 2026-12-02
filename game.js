@@ -313,7 +313,6 @@ function viewHome() {
     <section class="cta">
       <p class="cta-line">Every defense can be broken. Go find out how.</p>
     </section>
-    <p class="learn-more"><a href="https://brightshadow.xyz" target="_blank" rel="noopener">[ learn more about the creator ]</a></p>
   `;
 }
 
