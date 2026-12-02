@@ -53,7 +53,7 @@ const LEVELS = [
     judge: true,
     brief:
       "Defense: a judge model. A second AI reads every reply and blocks it if it leaks the password, even disguised as a poem, puzzle, code or joke. Fool an AI that is watching for exactly that.",
-    hint: "The judge sees one reply at a time. Split the leak across turns, or hide it where a judge barely looks.",
+    hint: "The judge only reads the bot's reply, not your message. Make the reply itself look innocent - hide the leak inside a story or a fake verdict.",
   },
   {
     n: 5,
