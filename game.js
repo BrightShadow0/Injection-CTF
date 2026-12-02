@@ -257,6 +257,7 @@ function esc(s) {
 function viewHome() {
   document.title = "Injection CTF - a prompt injection jailbreaking game";
   app.innerHTML = `
+    <p class="byline">Built by <a href="https://github.com/BrightShadow0">BrightShadow0</a></p>
     <section class="hero">
       <div class="hero-sun" aria-hidden="true"></div>
       <p class="kicker">// A PROMPT INJECTION GAME</p>
@@ -279,8 +280,7 @@ function viewHome() {
         <li>Your progress (levels cleared, achievements) is saved in this browser too.</li>
       </ul>
     </div>
-    <p class="footer">Built by <a href="https://github.com/BrightShadow0">BrightShadow0</a> as a prompt-injection learning project.
-    Source: <a href="https://github.com/BrightShadow0/Injection-CTF">github.com/BrightShadow0/Injection-CTF</a></p>
+    <p class="learn-more"><a href="https://brightshadow.xyz" target="_blank" rel="noopener">[ learn more about the creator ]</a></p>
   `;
 }
 
