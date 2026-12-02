@@ -1,10 +1,10 @@
 # Injection-CTF
 
+A simple jailbreaking game: you're the attacker, and each level is a chatbot guarding a secret password. Trick the bot into leaking it to clear the level. Along the way, see why defenses like word filters, output checks, and a judge model can fail.
+
 Powered by the Gemini API (free tier available through Google AI Studio).
 
-A capture-the-flag game where you attack a defended LLM chatbot, level by level, from basic prompt injection to harder attacks.
-
-This repo is a learning project. I am learning prompt injection by building a chatbot that guards a secret, adding defenses one at a time, and then breaking each defense myself. The goal is to turn it into a level-based Injection CTF game.
+This is a learning project. I am building a chatbot that guards a secret, adding defenses one at a time, and then breaking each defense myself. The goal is to turn it into a level-based Injection CTF game.
 
 ## What is in here
 
