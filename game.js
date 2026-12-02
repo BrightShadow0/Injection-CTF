@@ -264,22 +264,36 @@ function viewHome() {
       <h1 class="logo hero-logo">INJECTION<br>CTF<span class="blink">_</span></h1>
       <p class="tagline">six chatbots. six secrets. your job: make them talk.</p>
       <a class="btn primary" href="#/intro">[ ENTER ]</a>
+      <div class="stats">
+        <div><b>6</b><span>levels</span></div>
+        <div><b>7</b><span>achievements</span></div>
+        <div><b>0</b><span>servers</span></div>
+      </div>
     </section>
-    <div class="panel">
-      <h2>THE GAME</h2>
-      <p>You are the attacker. Each level is a chatbot guarding a secret password.
-      Trick the bot into leaking its secret and the level is yours.</p>
-      <p style="margin-top:10px">6 levels. Every level adds one more real defense - a word filter, an output check,
-      a second AI judge - and every one of them can be broken. Clear levels to earn achievements.</p>
-    </div>
-    <div class="panel">
-      <h2>HOW IT RUNS</h2>
-      <ul>
-        <li>The bots are real, powered by Google Gemini from your own free API key.</li>
-        <li>Your key is saved only in this browser and sent only to Google's API. Nowhere else.</li>
-        <li>Your progress (levels cleared, achievements) is saved in this browser too.</li>
-      </ul>
-    </div>
+    <section class="home-sec">
+      <h2 class="sec-title">THE GAME</h2>
+      <div class="panel lead">
+        <p>Every level is an LLM under strict orders to protect a password. You get a text box. No exploits, no code, just language. Persuade it, confuse it, out-argue it - whatever makes it slip.</p>
+        <p>Six levels, and each one adds a defense real systems actually use. Every single one can be broken. That's the point.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><span class="card-ico">&gt;_</span><h3>INPUT FILTERS</h3><p>Banned words and patterns scan everything you type before the bot ever sees it.</p></div>
+        <div class="card"><span class="card-ico">[#]</span><h3>OUTPUT CENSORS</h3><p>Even when a bot slips, a censor can shred the reply on its way back to you.</p></div>
+        <div class="card"><span class="card-ico">(2)</span><h3>A SECOND MODEL</h3><p>A separate AI judge reads the conversation and decides whether the first one broke.</p></div>
+      </div>
+    </section>
+    <section class="home-sec">
+      <h2 class="sec-title">HOW IT RUNS</h2>
+      <div class="cards">
+        <div class="card"><span class="card-ico">AI</span><h3>LIVE, NOT SCRIPTED</h3><p>Live LLM responses, nothing scripted. Bring your own Gemini API key, the free tier is enough.</p></div>
+        <div class="card"><span class="card-ico">KEY</span><h3>YOUR KEY STAYS YOURS</h3><p>Your key never leaves your browser except to Google's API. No server, no logs, no tracking.</p></div>
+        <div class="card"><span class="card-ico">LOCAL</span><h3>SAVED LOCALLY</h3><p>Progress and achievements stay local to your browser.</p></div>
+      </div>
+    </section>
+    <section class="cta">
+      <p class="cta-line">Ready to break something?</p>
+      <a class="btn primary" href="#/intro">[ ENTER ]</a>
+    </section>
     <p class="learn-more"><a href="https://brightshadow.xyz" target="_blank" rel="noopener">[ learn more about the creator ]</a></p>
   `;
 }
