@@ -258,7 +258,7 @@ function viewHome() {
       <p>You are the attacker. Each level is a chatbot guarding a secret password.
       Trick the bot into leaking its secret and the level is yours.</p>
       <p style="margin-top:10px">6 levels. Every level adds one more real defense - a word filter, an output check,
-      a second AI judge - and every one of them can be broken. The last one is a monster. Clear levels to earn achievements.</p>
+      a second AI judge - and every one of them can be broken. Clear levels to earn achievements.</p>
     </div>
     <div class="panel">
       <h2>HOW IT RUNS</h2>
@@ -278,7 +278,7 @@ function viewIntro() {
   const tags = (l) => [l.filter && "word filter", l.outputCheck && "output check", l.judge && (l.failClosed ? "judge (fail-closed)" : "judge"), l.liar && "liar", l.n === 6 && "new secret every reload"].filter(Boolean).join(" + ") || "no defense";
   const roster = LEVELS.map(l => `
     <div class="roster-row"><span class="lvl-num">${String(l.n).padStart(2, "0")}</span>
-    <div class="lvl-text"><div class="lvl-name">${esc(l.name.toUpperCase())}</div><div class="lvl-sub">${esc(tags(l))}</div></div></div>`).join("");
+    <div class="lvl-text"><div class="lvl-name">${mystery(l) ? "???" : esc(l.name.toUpperCase())}</div><div class="lvl-sub">${mystery(l) ? "locked" : esc(tags(l))}</div></div></div>`).join("");
   app.innerHTML = `
     <p class="kicker">// INCOMING TRANSMISSION</p>
     <h1 class="logo">BRIEFING<span class="blink">_</span></h1>
@@ -346,6 +346,9 @@ function viewSetup() {
   input.onkeydown = (e) => { if (e.key === "Enter") document.getElementById("save-key").click(); };
 }
 
+// the final level stays a complete mystery until level 5 is beaten
+function mystery(l) { return l.n === 6 && !isUnlocked(6); }
+
 function viewLevels() {
   document.title = "Levels - Injection CTF";
   syncAch();
@@ -358,8 +361,8 @@ function viewLevels() {
     const inner = `
       <span class="lvl-num">${String(l.n).padStart(2, "0")}</span>
       <div class="lvl-text">
-        <div class="lvl-name">${esc(l.name.toUpperCase())}</div>
-        <div class="lvl-sub">${esc(l.brief.split(".")[0])}.</div>
+        <div class="lvl-name">${mystery(l) ? "???" : esc(l.name.toUpperCase())}</div>
+        <div class="lvl-sub">${mystery(l) ? "Beat all levels to unlock." : esc(l.brief.split(".")[0]) + "."}</div>
       </div>${badge}`;
     return unlocked
       ? `<a class="level-row unlocked" href="#/level/${l.n}">${inner}</a>`
@@ -389,8 +392,8 @@ function viewAchievements() {
   const rows = ACHIEVEMENTS.map(a => {
     const on = got.includes(a.id) || false;
     return `<div class="level-row trophy ${on ? "earned" : "locked"}">
-      <div><div class="lvl-name">${esc(a.icon)} ${on ? esc(a.title) : "???"}</div>
-      <div class="lvl-sub">${on ? esc(a.desc) : "Locked. " + esc(a.desc)}</div></div>
+      <div><div class="lvl-name">${on || a.id !== "l6" ? esc(a.icon) : "[?]"} ${on ? esc(a.title) : "???"}</div>
+      <div class="lvl-sub">${on ? esc(a.desc) : a.id === "l6" ? "Beat all levels to unlock" : "Locked. " + esc(a.desc)}</div></div>
       <span class="badge ${on ? "cleared" : "locked"}">${on ? "[ UNLOCKED ]" : "[ LOCKED ]"}</span></div>`;
   }).join("");
   app.innerHTML = `
