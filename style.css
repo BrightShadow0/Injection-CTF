@@ -362,3 +362,25 @@ button.danger:hover { background: var(--red); color: #1a0508; box-shadow: 0 0 16
 .level-row.locked .lvl-name { color: #8fa6c2; }
 .toast-title { color: #fff; }
 .byline, .learn-more a { color: #e6f1ff; }
+
+/* landing page */
+.hero { padding-top: 8px; }
+.hero-sun { width: min(100%, 600px); }
+.stats { display: flex; justify-content: center; gap: 12px; margin: 30px auto 6px; flex-wrap: wrap; }
+.stats div { min-width: 104px; padding: 10px 14px; border: 1px solid var(--edge); border-radius: 6px; background: rgba(12, 18, 38, 0.7); }
+.stats b { display: block; font-size: 1.5rem; background: linear-gradient(90deg, var(--cyan), var(--magenta)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stats span { color: #fff; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; }
+.home-sec { margin-top: 40px; }
+.sec-title { text-align: center; font-size: 1.25rem; letter-spacing: 6px; margin-bottom: 18px; background: linear-gradient(90deg, var(--cyan), var(--magenta)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.panel.lead { border-color: rgba(0, 229, 255, 0.35); box-shadow: 0 0 28px rgba(0, 229, 255, 0.08); }
+.panel.lead p { font-size: 1rem; line-height: 1.65; color: #fff; }
+.panel.lead p + p { margin-top: 12px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 14px; }
+.home-sec > .cards:first-child { margin-top: 0; }
+.card { background: var(--panel); border: 1px solid var(--edge); border-top: 2px solid var(--magenta); border-radius: 6px; padding: 16px; }
+.card-ico { display: inline-block; font-size: 0.8rem; letter-spacing: 2px; color: var(--cyan); border: 1px solid var(--cyan-dim); border-radius: 4px; padding: 2px 8px; margin-bottom: 10px; }
+.card h3 { color: #fff; font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 8px; }
+.card p { color: #e6f1ff; font-size: 0.88rem; line-height: 1.55; }
+.cta { text-align: center; margin: 44px 0 0; }
+.cta-line { font-size: 1.15rem; margin-bottom: 14px; background: linear-gradient(90deg, var(--cyan), var(--magenta)); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
+.cta .btn { display: block; width: max-content; margin: 0 auto; }
