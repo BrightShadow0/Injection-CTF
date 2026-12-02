@@ -344,3 +344,14 @@ button:active, .btn:active { transform: translateY(1px); }
 /* fixes */
 h1.hero-logo::before { content: none; }
 .lvl-num { font-weight: normal; -webkit-text-stroke-width: 0.8px; }
+
+/* reset button + modal */
+button.linklike { background: none; border: 0; padding: 0; margin: 0; font: inherit; font-size: 0.85rem; color: var(--cyan-dim); text-decoration: underline; cursor: pointer; box-shadow: none; }
+button.linklike:hover { background: none; color: var(--cyan); box-shadow: none; text-shadow: 0 0 8px rgba(0, 229, 255, 0.6); }
+#modal { position: fixed; inset: 0; z-index: 60; background: rgba(4, 7, 15, 0.82); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal-box { background: var(--panel); border: 1px solid var(--red); box-shadow: 0 0 28px rgba(255, 77, 94, 0.3); border-radius: 6px; padding: 20px; max-width: 380px; width: 100%; }
+.modal-box h2 { color: var(--red); font-size: 0.95rem; letter-spacing: 3px; margin-bottom: 10px; }
+.modal-box p { font-size: 0.9rem; line-height: 1.5; margin-bottom: 8px; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+button.danger { border-color: var(--red); color: var(--red); }
+button.danger:hover { background: var(--red); color: #1a0508; box-shadow: 0 0 16px rgba(255, 77, 94, 0.4); }
