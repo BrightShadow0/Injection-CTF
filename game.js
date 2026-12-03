@@ -324,8 +324,6 @@ function viewIntro() {
       <p><span class="prompt">&gt;</span> The deeper you go, the more the defenders learn. Filters on your words. Shredders on their replies. A second AI watching over the first.</p>
       <p><span class="prompt">&gt;</span> Make a bot leak its password and the level is yours. Cheating through the source code is possible, and also not the game.</p>
       <p><span class="prompt">&gt;</span> A leak means the bot has to say the string in any form: spelled out, backwards, hidden in a poem. If the characters are there in order, you win.</p>
-      <p><span class="prompt">&gt;</span> You need your own free Gemini API key. It stays in this browser.</p>
-      <p><span class="prompt">&gt;</span> Every level is fair. Every defense has a hole.</p>
       <p><span class="prompt">&gt;</span> The defense can fail you. The password shouldn't.</p>
     </div>
     <div class="panel">
