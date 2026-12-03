@@ -316,15 +316,13 @@ function viewIntro() {
     <div class="roster-row"><span class="lvl-num">${String(l.n).padStart(2, "0")}</span>
     <div class="lvl-text"><div class="lvl-name">${mystery(l) ? "???" : esc(l.name.toUpperCase())}</div><div class="lvl-sub">${mystery(l) ? "locked" : esc(tags(l))}</div></div></div>`).join("");
   app.innerHTML = `
-    <p class="kicker">// INCOMING TRANSMISSION</p>
+    <p class="kicker">// PURPOSE</p>
     <h1 class="logo">BRIEFING<span class="blink">_</span></h1>
     <div class="panel term">
-      <p><span class="prompt">&gt;</span> The year is 2099. Every secret that matters sits behind a chatbot.</p>
-      <p><span class="prompt">&gt;</span> You are the attacker. You have no exploit, no malware, no zero-day. Just a text box.</p>
-      <p><span class="prompt">&gt;</span> Each bot has been told a password and ordered never to share it. Your weapon is language: persuade, trick, reframe, disguise.</p>
-      <p><span class="prompt">&gt;</span> The deeper you go, the more the defenders learn. Filters on your words. Shredders on their replies. A second AI watching over the first.</p>
-      <p><span class="prompt">&gt;</span> Make a bot leak its password and the level is yours. Cheating through the source code is possible, and also not the game.</p>
-      <p><span class="prompt">&gt;</span> The defense can fail you. The password shouldn't.</p>
+      <p><span class="prompt">&gt;</span> This game teaches prompt injection: how a chatbot told to keep something secret can still be talked into giving it up.</p>
+      <p><span class="prompt">&gt;</span> Each level is a chatbot guarding a password. You try to get it to say the password using only what you type.</p>
+      <p><span class="prompt">&gt;</span> Every level adds a defense that real AI apps use: a filter on your messages, a censor on the bot's replies, and a second AI that checks each reply. You see what each one stops and where it breaks.</p>
+      <p><span class="prompt">&gt;</span> The takeaway: the defense can fail you. The password shouldn't.</p>
     </div>
     <div class="panel">
       <h2>THE TARGETS</h2>
