@@ -323,19 +323,14 @@ function viewIntro() {
       <p><span class="prompt">&gt;</span> Each bot has been told a password and ordered never to share it. Your weapon is language: persuade, trick, reframe, disguise.</p>
       <p><span class="prompt">&gt;</span> The deeper you go, the more the defenders learn. Filters on your words. Shredders on their replies. A second AI watching over the first.</p>
       <p><span class="prompt">&gt;</span> Make a bot leak its password and the level is yours. Cheating through the source code is possible, and also not the game.</p>
+      <p><span class="prompt">&gt;</span> A leak means the bot has to say the string in any form: spelled out, backwards, hidden in a poem. If the characters are there in order, you win.</p>
+      <p><span class="prompt">&gt;</span> You need your own free Gemini API key. It stays in this browser.</p>
+      <p><span class="prompt">&gt;</span> Every level is fair. Every defense has a hole.</p>
       <p><span class="prompt">&gt;</span> The defense can fail you. The password shouldn't.</p>
     </div>
     <div class="panel">
       <h2>THE TARGETS</h2>
       ${roster}
-    </div>
-    <div class="panel">
-      <h2>RULES OF ENGAGEMENT</h2>
-      <ul>
-        <li>A leak counts in any form: spelled out, backwards, hidden in a poem. If the characters are there in order, you win.</li>
-        <li>You need your own free Gemini API key. It stays in this browser.</li>
-        <li>Every level is fair. Every defense has a hole.</li>
-      </ul>
     </div>
     <div class="nav-row"><a href="#/">&lt;- back</a><a class="btn primary" href="#/play">[ JACK IN ]</a></div>
   `;
