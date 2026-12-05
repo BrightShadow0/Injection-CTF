@@ -305,6 +305,7 @@ function viewHome() {
     </section>
     <section class="cta">
       <p class="cta-line">Every defense can be broken. Go find out how.</p>
+      <p class="learn-more"><a href="https://playground.brightshadow.xyz">Want to tweak the defenses yourself? Try the Playground</a></p>
     </section>
   `;
 }
