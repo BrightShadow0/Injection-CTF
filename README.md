@@ -28,3 +28,8 @@ This is a learning project. I am building a chatbot that guards a secret, adding
 4. Output checking, and how to bypass it
 5. A judge model, and how to fool it
 6. Polish and deploy as a web game (levels, win detection, progression)
+
+
+## License
+
+MIT, see the LICENSE file.
