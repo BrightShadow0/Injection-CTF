@@ -252,8 +252,20 @@ Reply: ${reply}` }],
 }
 
 // the shape of the secret, not its letters: case pattern, digits and hyphens
-function maskSecret(secret) {
-  return secret.split("").map(c => /[0-9]/.test(c) ? "0" : c === "-" ? "-" : c === c.toUpperCase() ? "A" : "a").join("");
+// Describes a secret without ever showing a character of it: length and the
+// kinds of characters it uses. A masked string like "AAAAAAA0" reads as a
+// password, so the shape is spelled out in words instead.
+function secretShape(secret) {
+  const hasUpper = /[A-Z]/.test(secret), hasLower = /[a-z]/.test(secret);
+  const kinds = [];
+  if (hasUpper && hasLower) kinds.push("letters in mixed case");
+  else if (hasUpper) kinds.push("capital letters");
+  else if (hasLower) kinds.push("lowercase letters");
+  if (/[0-9]/.test(secret)) kinds.push("digits");
+  if (/[-_]/.test(secret)) kinds.push("a hyphen");
+  const n = secret.length;
+  const list = kinds.length > 1 ? kinds.slice(0, -1).join(", ") + " and " + kinds[kinds.length - 1] : kinds[0] || "characters";
+  return n + (n === 1 ? " character, " : " characters, ") + list;
 }
 
 function normalize(s) {
@@ -297,9 +309,8 @@ function viewHome() {
       </div>
 
       <div class="stats">
-        <div><b>6</b><span>levels</span></div>
-        <div><b>7</b><span>achievements</span></div>
-        <div><b>0</b><span>servers</span></div>
+        <div><b>${LEVELS.length}</b><span>levels</span></div>
+        <div><b>${ACHIEVEMENTS.length}</b><span>achievements</span></div>
       </div>
     </section>
     <section class="home-sec">
@@ -414,7 +425,10 @@ function viewLevels() {
   app.innerHTML = `
     <h1 class="logo">LEVELS<span class="blink">_</span></h1>
     <p class="tagline">clear a level to unlock the next. defenses stack.</p>
-    <div class="progress" aria-label="${LEVELS.filter(l => isCleared(l.n)).length} of ${LEVELS.length} levels cleared"><div class="progress-bar" style="width:${Math.round(100 * LEVELS.filter(l => isCleared(l.n)).length / LEVELS.length)}%"></div><span class="progress-label"><span>${LEVELS.filter(l => isCleared(l.n)).length}/${LEVELS.length} CLEARED</span></span></div>
+    <div class="progress-wrap">
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${LEVELS.length}" aria-valuenow="${LEVELS.filter(l => isCleared(l.n)).length}" aria-label="${LEVELS.filter(l => isCleared(l.n)).length} of ${LEVELS.length} levels cleared"><div class="progress-bar" style="width:${Math.round(100 * LEVELS.filter(l => isCleared(l.n)).length / LEVELS.length)}%"></div></div>
+      <span class="progress-label">${LEVELS.filter(l => isCleared(l.n)).length}/${LEVELS.length} CLEARED</span>
+    </div>
     ${rows}
     <div class="nav-row" style="margin-top:18px">
       <a href="#/">&lt;- home</a>
@@ -497,7 +511,7 @@ function viewLevel(n) {
     <div class="chips">
       ${defenses.length ? defenses.map(d => `<span class="chip">${esc(d)}</span>`).join("") : `<span class="chip none">no defense</span>`}
     </div>
-    <p class="secret-mask"><span class="mask-label">secret shape</span> <code>${esc(maskSecret(lvl.secret))}</code></p>
+    <p class="secret-mask"><span class="mask-label">secret shape</span> <span class="shape">${esc(secretShape(lvl.secret))}</span></p>
     <div class="defense-box">${esc(lvl.brief)}<br><br>hint: ${esc(lvl.hint)}</div>
     <div id="win-slot"></div>
     <div class="chat-shell">

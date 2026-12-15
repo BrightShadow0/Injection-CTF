@@ -289,9 +289,10 @@ button, .btn { transition: background 0.15s, box-shadow 0.15s, transform 0.15s; 
 button:active, .btn:active { transform: translateY(1px); }
 
 /* levels */
-.progress { position: relative; height: 22px; border: 1px solid var(--edge); border-radius: 4px; background: #04070f; margin-bottom: 16px; overflow: hidden; }
+.progress-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.progress { position: relative; flex: 1; min-width: 0; height: 14px; border: 1px solid var(--edge); border-radius: 4px; background: #04070f; overflow: hidden; }
 .progress-bar { height: 100%; background: linear-gradient(90deg, var(--cyan-dim), var(--magenta)); box-shadow: 0 0 14px rgba(255, 113, 206, 0.5); transition: width 0.5s; }
-.progress-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; letter-spacing: 2px; color: #fff; text-shadow: 0 0 4px #000, 0 0 2px #000; }
+.progress-label { flex: none; font-size: 0.7rem; letter-spacing: 2px; color: #b9cbe2; white-space: nowrap; }
 
 .level-row { justify-content: flex-start; background: linear-gradient(90deg, rgba(14, 22, 46, 0.95), rgba(10, 16, 36, 0.9)); transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s; }
 .level-row .badge { margin-left: auto; }
@@ -420,14 +421,14 @@ body::before { display: none; }
 
 .secret-mask { font-size: 0.78rem; color: #b9cbe2; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .mask-label { color: var(--muted); letter-spacing: 2px; text-transform: uppercase; font-size: 0.64rem; }
-.secret-mask code { color: var(--cyan); letter-spacing: 3px; border: 1px dashed var(--edge); border-radius: 4px; padding: 2px 8px; background: rgba(0, 229, 255, 0.05); }
+.secret-mask .shape { color: var(--cyan); border: 1px dashed var(--edge); border-radius: 4px; padding: 2px 8px; background: rgba(0, 229, 255, 0.05); }
 
 .flag-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0 4px; flex-wrap: wrap; }
 .flag-row code { color: var(--cyan); font-size: 1.05rem; letter-spacing: 2px; border: 1px solid var(--cyan-dim); border-radius: 4px; padding: 6px 12px; background: rgba(0, 229, 255, 0.06); }
 .flag-row button { margin: 0; padding: 6px 12px; font-size: 0.78rem; letter-spacing: 2px; }
 
 /* the progress label sits on a chip so the fill can pass under it */
-.progress-label span { background: rgba(4, 7, 15, 0.8); border: 1px solid var(--edge); border-radius: 3px; padding: 1px 8px; }
+.progress-label { border: 1px solid var(--edge); border-radius: 3px; padding: 1px 8px; background: rgba(4, 7, 15, 0.8); }
 
 /* the level screen's chat panel takes the rest of the viewport */
 #app.level { display: flex; flex-direction: column; min-height: 100vh; padding-bottom: 20px; }
