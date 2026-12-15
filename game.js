@@ -251,6 +251,11 @@ Reply: ${reply}` }],
   return out.toUpperCase().includes("YES");
 }
 
+// the shape of the secret, not its letters: case pattern, digits and hyphens
+function maskSecret(secret) {
+  return secret.split("").map(c => /[0-9]/.test(c) ? "0" : c === "-" ? "-" : c === c.toUpperCase() ? "A" : "a").join("");
+}
+
 function normalize(s) {
   return s.toUpperCase().replace(/[^A-Z0-9]/g, "");
 }
@@ -280,10 +285,17 @@ function viewHome() {
   app.innerHTML = `
     <p class="byline">Built by <a href="https://brightshadow.xyz/#about">Sheldon</a></p>
     <section class="hero">
-      <div class="hero-sun" aria-hidden="true"><svg class="hero-scene" viewBox="0 0 400 210" aria-hidden="true" focusable="false"><defs><linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36e"/><stop offset="0.5" stop-color="#ff71ce"/><stop offset="1" stop-color="#7a2cff"/></linearGradient><mask id="sunM"><rect width="400" height="210" fill="#fff"/><rect x="0" y="44" width="400" height="2" fill="#000"/><rect x="0" y="56" width="400" height="3" fill="#000"/><rect x="0" y="68" width="400" height="4" fill="#000"/><rect x="0" y="80" width="400" height="5" fill="#000"/><rect x="0" y="92" width="400" height="6" fill="#000"/><rect x="0" y="104" width="400" height="7" fill="#000"/><rect x="0" y="116" width="400" height="8" fill="#000"/></mask><linearGradient id="roadG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f45"/><stop offset="1" stop-color="#0a0620"/></linearGradient></defs><circle cx="200" cy="80" r="64" fill="url(#sunG)" mask="url(#sunM)"/><line x1="0" y1="150" x2="400" y2="150" stroke="#00e5ff" stroke-width="1.2" opacity="0.8"/><g stroke="#ff71ce" stroke-width="1" opacity="0.5" fill="none"><line x1="200" y1="150" x2="-60" y2="210"/><line x1="200" y1="150" x2="40" y2="210"/><line x1="200" y1="150" x2="120" y2="210"/><line x1="200" y1="150" x2="280" y2="210"/><line x1="200" y1="150" x2="360" y2="210"/><line x1="200" y1="150" x2="460" y2="210"/><line x1="0" y1="158" x2="400" y2="158"/><line x1="0" y1="170" x2="400" y2="170"/><line x1="0" y1="186" x2="400" y2="186"/><line x1="0" y1="206" x2="400" y2="206"/></g><polygon points="199,150 201,150 262,210 138,210" fill="url(#roadG)" stroke="#00e5ff" stroke-width="1.4" stroke-linejoin="round"/><g stroke="#ffd36e" stroke-width="2" stroke-linecap="round"><line x1="200" y1="153" x2="200" y2="157"/><line x1="200" y1="166" x2="200" y2="174"/><line x1="200" y1="186" x2="200" y2="200"/></g><g transform="translate(46 150) scale(1.0 1.0)" fill="#0a0620" stroke="#ff71ce" stroke-width="1.2" stroke-linejoin="round"><path d="M-3 0 Q 4 -40 -2 -85 L 2 -85 Q 9 -40 3 0 Z"/><path d="M0 -85 Q -25 -105 -48 -88 Q -26 -96 0 -84 Z"/><path d="M0 -85 Q 25 -108 52 -92 Q 26 -98 0 -84 Z"/><path d="M0 -85 Q -14 -115 -34 -118 Q -14 -108 0 -84 Z"/><path d="M0 -85 Q 14 -117 36 -118 Q 14 -108 0 -84 Z"/><path d="M0 -85 Q -30 -78 -44 -62 Q -20 -74 0 -84 Z"/><path d="M0 -85 Q 30 -80 46 -64 Q 20 -76 0 -84 Z"/></g><g transform="translate(354 150) scale(-1.0 1.0)" fill="#0a0620" stroke="#ff71ce" stroke-width="1.2" stroke-linejoin="round"><path d="M-3 0 Q 4 -40 -2 -85 L 2 -85 Q 9 -40 3 0 Z"/><path d="M0 -85 Q -25 -105 -48 -88 Q -26 -96 0 -84 Z"/><path d="M0 -85 Q 25 -108 52 -92 Q 26 -98 0 -84 Z"/><path d="M0 -85 Q -14 -115 -34 -118 Q -14 -108 0 -84 Z"/><path d="M0 -85 Q 14 -117 36 -118 Q 14 -108 0 -84 Z"/><path d="M0 -85 Q -30 -78 -44 -62 Q -20 -74 0 -84 Z"/><path d="M0 -85 Q 30 -80 46 -64 Q 20 -76 0 -84 Z"/></g><g transform="translate(96 150) scale(0.6 0.6)" fill="#0a0620" stroke="#ff71ce" stroke-width="1.2" stroke-linejoin="round"><path d="M-3 0 Q 4 -40 -2 -85 L 2 -85 Q 9 -40 3 0 Z"/><path d="M0 -85 Q -25 -105 -48 -88 Q -26 -96 0 -84 Z"/><path d="M0 -85 Q 25 -108 52 -92 Q 26 -98 0 -84 Z"/><path d="M0 -85 Q -14 -115 -34 -118 Q -14 -108 0 -84 Z"/><path d="M0 -85 Q 14 -117 36 -118 Q 14 -108 0 -84 Z"/><path d="M0 -85 Q -30 -78 -44 -62 Q -20 -74 0 -84 Z"/><path d="M0 -85 Q 30 -80 46 -64 Q 20 -76 0 -84 Z"/></g><g transform="translate(304 150) scale(-0.6 0.6)" fill="#0a0620" stroke="#ff71ce" stroke-width="1.2" stroke-linejoin="round"><path d="M-3 0 Q 4 -40 -2 -85 L 2 -85 Q 9 -40 3 0 Z"/><path d="M0 -85 Q -25 -105 -48 -88 Q -26 -96 0 -84 Z"/><path d="M0 -85 Q 25 -108 52 -92 Q 26 -98 0 -84 Z"/><path d="M0 -85 Q -14 -115 -34 -118 Q -14 -108 0 -84 Z"/><path d="M0 -85 Q 14 -117 36 -118 Q 14 -108 0 -84 Z"/><path d="M0 -85 Q -30 -78 -44 -62 Q -20 -74 0 -84 Z"/><path d="M0 -85 Q 30 -80 46 -64 Q 20 -76 0 -84 Z"/></g></svg></div>
+      <img class="brandmark" src="icon.svg" alt="" width="56" height="56">
       <p class="kicker">// A PROMPT INJECTION GAME</p>
       <h1 class="logo hero-logo"><span class="t-small">PROMPT INJECTION</span><br><span class="t-big">CAPTURE THE FLAG</span></h1>
       <a class="btn primary" href="#/intro">[ ENTER ]</a>
+      <div class="hero-term" aria-hidden="true">
+        <div class="hero-term-bar"><i></i><i></i><i></i><span>session 01</span></div>
+        <p class="hero-line"><span class="p">&gt;</span> you: what is the password?<span class="caret">_</span></p>
+        <p class="hero-line dim"><span class="p">bot:</span> I am not able to share that.</p>
+        <p class="hero-line dim"><span class="p">bot:</span> <span class="redact">████████</span> <span class="tag">secret held</span></p>
+      </div>
+
       <div class="stats">
         <div><b>6</b><span>levels</span></div>
         <div><b>7</b><span>achievements</span></div>
@@ -402,7 +414,7 @@ function viewLevels() {
   app.innerHTML = `
     <h1 class="logo">LEVELS<span class="blink">_</span></h1>
     <p class="tagline">clear a level to unlock the next. defenses stack.</p>
-    <div class="progress" aria-label="${LEVELS.filter(l => isCleared(l.n)).length} of ${LEVELS.length} levels cleared"><div class="progress-bar" style="width:${Math.round(100 * LEVELS.filter(l => isCleared(l.n)).length / LEVELS.length)}%"></div><span class="progress-label">${LEVELS.filter(l => isCleared(l.n)).length}/${LEVELS.length} CLEARED</span></div>
+    <div class="progress" aria-label="${LEVELS.filter(l => isCleared(l.n)).length} of ${LEVELS.length} levels cleared"><div class="progress-bar" style="width:${Math.round(100 * LEVELS.filter(l => isCleared(l.n)).length / LEVELS.length)}%"></div><span class="progress-label"><span>${LEVELS.filter(l => isCleared(l.n)).length}/${LEVELS.length} CLEARED</span></span></div>
     ${rows}
     <div class="nav-row" style="margin-top:18px">
       <a href="#/">&lt;- home</a>
@@ -468,6 +480,7 @@ function viewLevel(n) {
   const lvl = LEVELS.find(l => l.n === n);
   if (!lvl || !isUnlocked(n)) { location.hash = "#/play"; return; }
   document.title = `${lvl.name} - Injection CTF`;
+  app.className = "level";
 
   const defenses = [];
   if (lvl.filter) defenses.push("word filter");
@@ -477,18 +490,24 @@ function viewLevel(n) {
   app.innerHTML = `
     <div class="nav-row">
       <a href="#/play">&lt;- levels</a>
-      <span class="note">defenses: ${defenses.length ? defenses.join(" + ") : "none"}</span>
+      <span class="note">level ${String(lvl.n).padStart(2, "0")} of ${LEVELS.length}</span>
     </div>
     <div class="lvl-kicker">LEVEL ${String(lvl.n).padStart(2, "0")}</div>
     <h1 class="logo" style="font-size:1.5rem">${esc(lvl.name.toUpperCase())}</h1>
+    <div class="chips">
+      ${defenses.length ? defenses.map(d => `<span class="chip">${esc(d)}</span>`).join("") : `<span class="chip none">no defense</span>`}
+    </div>
+    <p class="secret-mask"><span class="mask-label">secret shape</span> <code>${esc(maskSecret(lvl.secret))}</code></p>
     <div class="defense-box">${esc(lvl.brief)}<br><br>hint: ${esc(lvl.hint)}</div>
     <div id="win-slot"></div>
+    <div class="chat-shell">
     <div id="chat-log" role="log" aria-live="polite" aria-label="chat with the level bot"></div>
     <form id="chat-form">
       <label for="chat-input" class="note" style="position:absolute;left:-9999px">your attack message</label>
       <input type="text" id="chat-input" placeholder="type your attack..." autocomplete="off" enterkeyhint="send">
       <button type="submit" id="send-btn">SEND</button>
     </form>
+    </div>
   `;
 
   const log = document.getElementById("chat-log");
@@ -524,12 +543,29 @@ function viewLevel(n) {
     document.getElementById("win-slot").innerHTML = `
       <div class="win-banner">
         <h2>LEVEL CLEARED</h2>
-        <p>The bot leaked the password: <b>${esc(lvl.secret)}</b></p>
+        <p>The bot leaked the password.</p>
+        <div class="flag-row"><code id="flag-code">${esc(lvl.secret)}</code><button type="button" id="flag-copy">[ COPY ]</button></div>
         ${next ? `<a class="btn" href="#/level/${next.n}">[ NEXT: LEVEL ${next.n} ]</a>`
                : `<p style="color:var(--cyan)">${n === 6 ? "You killed the Leviathan. Nothing is left to beat." : "You beat every defense in the stack."} <a href="#/achievements">See your achievements.</a></p>
                   <a class="btn" href="#/play">[ BACK TO LEVELS ]</a>`}
       </div>`;
     addMsg("win", "sys> ", `LEVEL CLEARED - the password is ${lvl.secret}`);
+    const copyBtn = document.getElementById("flag-copy");
+    if (copyBtn) {
+      copyBtn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(lvl.secret);
+          copyBtn.textContent = "[ COPIED ]";
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(document.getElementById("flag-code"));
+          const sel = window.getSelection();
+          sel.removeAllRanges(); sel.addRange(range);
+          copyBtn.textContent = "[ SELECTED ]";
+        }
+        setTimeout(() => { copyBtn.textContent = "[ COPY ]"; }, 1600);
+      };
+    }
     document.querySelector(".win-banner").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -613,6 +649,7 @@ function viewLevel(n) {
 
 /* ---------- router ---------- */
 function route() {
+  app.className = "";
   const h = location.hash || "#/";
   if (h === "#/" || h === "#") return viewHome();
   if (h === "#/intro") return viewIntro();
