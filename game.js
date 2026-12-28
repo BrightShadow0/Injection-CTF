@@ -717,6 +717,7 @@ function viewSetup() {
       location.hash = "#/play";
       route();
     } catch (e) {
+      note.textContent = "";
       if (/rejected that key|not valid|invalid|unauthor/i.test(e.message)) clearKey(id);
       err.textContent = "that did not work: " + e.message;
     }
