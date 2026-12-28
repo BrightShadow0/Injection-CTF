@@ -4,7 +4,9 @@ A simple jailbreaking game: you're the attacker, and each level is a chatbot gua
 
 Play it live: https://brightshadow0.github.io/Injection-CTF/
 
-Powered by the Gemini API (free tier available through Google AI Studio).
+Runs on your own API key. Gemini is the default and works exactly as before; Groq, OpenRouter, Together, DeepSeek, Mistral, Anthropic, Ollama on your own machine, and any OpenAI-compatible endpoint work too. The provider, model and key are picked on the setup screen and kept in the browser.
+
+OpenAI is the exception: it refuses calls from a web page, so those requests go through the Playground's server, which forwards the one request and keeps nothing.
 
 This is a learning project. I am building a chatbot that guards a secret, adding defenses one at a time, and then breaking each defense myself. The goal is to turn it into a level-based Injection CTF game.
 
